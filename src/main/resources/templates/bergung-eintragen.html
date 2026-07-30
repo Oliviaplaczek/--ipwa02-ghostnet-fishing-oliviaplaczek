@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="de">
+<head th:replace="~{layout :: commonHead('Bergung eintragen')}"></head>
+<body>
+<nav th:replace="~{layout :: navbar}"></nav>
+
+<div class="container my-4" style="max-width: 640px;">
+    <h1 class="h3 mb-4">Für die Bergung eintragen</h1>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <h2 class="h6 text-muted mb-2">Ausgewähltes Geisternetz</h2>
+            <p class="mb-1">
+                <strong>Position:</strong>
+                <span th:text="${#numbers.formatDecimal(netz.latitude, 1, 4)}">0.0</span>,
+                <span th:text="${#numbers.formatDecimal(netz.longitude, 1, 4)}">0.0</span>
+            </p>
+            <p class="mb-0">
+                <strong>Größe:</strong> <span th:text="${netz.groesse.label}">Mittel</span>
+            </p>
+        </div>
+    </div>
+
+    <form th:action="@{/netze/{id}/bergen(id=${netz.id})}" th:object="${form}" method="post" class="row g-3">
+        <div class="col-12">
+            <label class="form-label" for="name">Name</label>
+            <input type="text" class="form-control" id="name"
+                   th:field="*{name}" th:classappend="${#fields.hasErrors('name')} ? 'is-invalid'">
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+        </div>
+        <div class="col-12">
+            <label class="form-label" for="telefonnummer">Telefonnummer</label>
+            <input type="text" class="form-control" id="telefonnummer"
+                   th:field="*{telefonnummer}" th:classappend="${#fields.hasErrors('telefonnummer')} ? 'is-invalid'">
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('telefonnummer')}" th:errors="*{telefonnummer}"></div>
+        </div>
+        <div class="col-12">
+            <button type="submit" class="btn btn-primary">Bergung übernehmen</button>
+            <a th:href="@{/netze}" class="btn btn-link">Abbrechen</a>
+        </div>
+    </form>
+</div>
+
+<footer th:replace="~{layout :: footer}"></footer>
+</body>
+</html>

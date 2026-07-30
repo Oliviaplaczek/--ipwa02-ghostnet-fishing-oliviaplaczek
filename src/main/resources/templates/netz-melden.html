@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="de">
+<head th:replace="~{layout :: commonHead('Geisternetz melden')}"></head>
+<body>
+<nav th:replace="~{layout :: navbar}"></nav>
+
+<div class="container my-4">
+    <h1 class="h3 mb-4">Geisternetz melden</h1>
+
+    <form th:action="@{/melden}" th:object="${form}" method="post" class="row g-3" style="max-width: 640px;">
+
+        <div class="col-md-6">
+            <label class="form-label" for="latitude">Breitengrad (Latitude)</label>
+            <input type="number" step="any" class="form-control" id="latitude"
+                   th:field="*{latitude}" th:classappend="${#fields.hasErrors('latitude')} ? 'is-invalid'"
+                   placeholder="z. B. 54.5">
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('latitude')}" th:errors="*{latitude}"></div>
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label" for="longitude">Längengrad (Longitude)</label>
+            <input type="number" step="any" class="form-control" id="longitude"
+                   th:field="*{longitude}" th:classappend="${#fields.hasErrors('longitude')} ? 'is-invalid'"
+                   placeholder="z. B. 7.5">
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('longitude')}" th:errors="*{longitude}"></div>
+        </div>
+
+        <div class="col-12">
+            <label class="form-label" for="groesse">Geschätzte Größe</label>
+            <select class="form-select" id="groesse" th:field="*{groesse}"
+                    th:classappend="${#fields.hasErrors('groesse')} ? 'is-invalid'">
+                <option value="">– bitte wählen –</option>
+                <option th:each="g : ${groessen}" th:value="${g}" th:text="${g.label}"></option>
+            </select>
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('groesse')}" th:errors="*{groesse}"></div>
+        </div>
+
+        <div class="col-12 form-check ms-2">
+            <input class="form-check-input" type="checkbox" id="anonym" th:field="*{anonym}">
+            <label class="form-check-label" for="anonym">Anonym melden (keine Kontaktdaten angeben)</label>
+        </div>
+
+        <div class="col-md-6" id="nameGroup">
+            <label class="form-label" for="name">Name</label>
+            <input type="text" class="form-control" id="name"
+                   th:field="*{name}" th:classappend="${#fields.hasErrors('name')} ? 'is-invalid'">
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+        </div>
+
+        <div class="col-md-6" id="telefonGroup">
+            <label class="form-label" for="telefonnummer">Telefonnummer (optional)</label>
+            <input type="text" class="form-control" id="telefonnummer" th:field="*{telefonnummer}">
+        </div>
+
+        <div class="col-12">
+            <button type="submit" class="btn btn-primary">Melden</button>
+            <a th:href="@{/netze}" class="btn btn-link">Abbrechen</a>
+        </div>
+    </form>
+</div>
+
+<footer th:replace="~{layout :: footer}"></footer>
+
+<script th:inline="javascript">
+    /*<![CDATA[*/
+    // Kontaktfelder deaktivieren, wenn anonym gemeldet wird.
+    const anonymCheckbox = document.getElementById('anonym');
+    const nameInput = document.getElementById('name');
+    const telInput = document.getElementById('telefonnummer');
+
+    function aktualisiereFelder() {
+        const anonym = anonymCheckbox.checked;
+        nameInput.disabled = anonym;
+        telInput.disabled = anonym;
+        if (anonym) {
+            nameInput.value = '';
+            telInput.value = '';
+        }
+    }
+
+    anonymCheckbox.addEventListener('change', aktualisiereFelder);
+    aktualisiereFelder();
+    /*]]>*/
+</script>
+
+</body>
+</html>

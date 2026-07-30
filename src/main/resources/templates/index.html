@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="de">
+<head th:replace="~{layout :: commonHead('Ghost Net Fishing – Karte')}"></head>
+<body>
+<nav th:replace="~{layout :: navbar}"></nav>
+
+<div class="container my-4">
+
+    <div class="p-4 mb-4 bg-light rounded-3 border">
+        <h1 class="display-6">Geisternetze melden &amp; bergen</h1>
+        <p class="lead mb-3">
+            Herrenlose Fischernetze treiben durch die Ozeane und gefährden Meereslebewesen.
+            Hilf mit, sie zu erfassen und zu bergen.
+        </p>
+        <p>
+            Aktuell sind <strong th:text="${anzahlOffen}">0</strong> Netze noch zu bergen.
+        </p>
+        <a class="btn btn-primary me-2" th:href="@{/melden}">Geisternetz melden</a>
+        <a class="btn btn-outline-primary" th:href="@{/netze}">Netze ansehen</a>
+    </div>
+
+    <h2 class="h4 mb-3">Weltkarte der offenen Geisternetze</h2>
+    <div id="map" class="rounded border"></div>
+
+</div>
+
+<footer th:replace="~{layout :: footer}"></footer>
+
+<!-- Leaflet (User Story 5 – COULD) -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script th:inline="javascript">
+    /*<![CDATA[*/
+    const markers = /*[[${markers}]]*/ [];
+
+    const map = L.map('map').setView([20, 0], 2);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap-Mitwirkende',
+        maxZoom: 18
+    }).addTo(map);
+
+    markers.forEach(function (m) {
+        let popup = '<strong>' + m.status + '</strong><br>Gr&ouml;&szlig;e: ' + m.groesse;
+        if (m.berger) {
+            popup += '<br>Bergende Person: ' + m.berger;
+        }
+        L.marker([m.lat, m.lng]).addTo(map).bindPopup(popup);
+    });
+    /*]]>*/
+</script>
+
+</body>
+</html>

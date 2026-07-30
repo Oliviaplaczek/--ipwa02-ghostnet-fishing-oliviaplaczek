@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="de">
+<head th:replace="~{layout :: commonHead('Bergung abschließen')}"></head>
+<body>
+<nav th:replace="~{layout :: navbar}"></nav>
+
+<div class="container my-4" style="max-width: 640px;">
+    <h1 class="h3 mb-4">Bergung abschließen</h1>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <p class="mb-1">
+                <strong>Position:</strong>
+                <span th:text="${#numbers.formatDecimal(netz.latitude, 1, 4)}">0.0</span>,
+                <span th:text="${#numbers.formatDecimal(netz.longitude, 1, 4)}">0.0</span>
+            </p>
+            <p class="mb-1">
+                <strong>Größe:</strong> <span th:text="${netz.groesse.label}">Mittel</span>
+            </p>
+            <p class="mb-0">
+                <strong>Bergende Person:</strong>
+                <span th:text="${netz.bergendePerson != null ? netz.bergendePerson.name : '–'}">–</span>
+            </p>
+        </div>
+    </div>
+
+    <p>Möchtest du dieses Geisternetz als <strong>geborgen</strong> markieren?</p>
+
+    <form th:action="@{/netze/{id}/geborgen(id=${netz.id})}" method="post">
+        <button type="submit" class="btn btn-success">Ja, als geborgen markieren</button>
+        <a th:href="@{/netze}" class="btn btn-link">Abbrechen</a>
+    </form>
+</div>
+
+<footer th:replace="~{layout :: footer}"></footer>
+</body>
+</html>

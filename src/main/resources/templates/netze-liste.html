@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="de">
+<head th:replace="~{layout :: commonHead('Geisternetze')}"></head>
+<body>
+<nav th:replace="~{layout :: navbar}"></nav>
+
+<div class="container my-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">Noch zu bergende Geisternetze</h1>
+        <a th:href="@{/melden}" class="btn btn-primary btn-sm">Netz melden</a>
+    </div>
+
+    <div th:if="${erfolg}" class="alert alert-success" role="alert" th:text="${erfolg}"></div>
+    <div th:if="${fehler}" class="alert alert-danger" role="alert" th:text="${fehler}"></div>
+
+    <div th:if="${netze.isEmpty()}" class="alert alert-info">
+        Aktuell sind keine offenen Geisternetze vorhanden.
+    </div>
+
+    <div class="table-responsive" th:unless="${netze.isEmpty()}">
+        <table class="table table-striped align-middle">
+            <thead>
+            <tr>
+                <th>#</th>
+                <th>Position</th>
+                <th>Größe</th>
+                <th>Status</th>
+                <th>Bergende Person</th>
+                <th class="text-end">Aktion</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="netz : ${netze}">
+                <td th:text="${netz.id}">1</td>
+                <td>
+                    <span th:text="${#numbers.formatDecimal(netz.latitude, 1, 4)}">0.0</span>,
+                    <span th:text="${#numbers.formatDecimal(netz.longitude, 1, 4)}">0.0</span>
+                </td>
+                <td th:text="${netz.groesse.label}">Mittel</td>
+                <td>
+                    <span class="badge" th:classappend="${netz.status.badgeClass}"
+                          th:text="${netz.status.label}">Gemeldet</span>
+                </td>
+                <td th:text="${netz.bergendePerson != null ? netz.bergendePerson.name : '–'}">–</td>
+                <td class="text-end">
+                    <!-- User Story 2: nur bei Status GEMELDET möglich -->
+                    <a th:if="${netz.status.name() == 'GEMELDET'}"
+                       th:href="@{/netze/{id}/bergen(id=${netz.id})}"
+                       class="btn btn-sm btn-outline-primary">Bergung eintragen</a>
+
+                    <!-- User Story 4: nur bei Status BERGUNG_BEVORSTEHEND möglich -->
+                    <a th:if="${netz.status.name() == 'BERGUNG_BEVORSTEHEND'}"
+                       th:href="@{/netze/{id}/abschliessen(id=${netz.id})}"
+                       class="btn btn-sm btn-success">Als geborgen melden</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<footer th:replace="~{layout :: footer}"></footer>
+</body>
+</html>
