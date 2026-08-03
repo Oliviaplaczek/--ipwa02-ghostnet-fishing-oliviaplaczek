@@ -33,10 +33,21 @@
     /*<![CDATA[*/
     const markers = /*[[${markers}]]*/ [];
 
-    const map = L.map('map').setView([20, 0], 2);
+    const worldBounds = L.latLngBounds(
+        L.latLng(-85, -180),
+        L.latLng(85, 180)
+    );
+
+    const map = L.map('map', {
+        minZoom: 2,
+        maxBounds: worldBounds,
+        maxBoundsViscosity: 1.0
+    }).setView([20, 0], 2);
+
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '&copy; OpenStreetMap-Mitwirkende',
-        maxZoom: 18
+        maxZoom: 18,
+        noWrap: true
     }).addTo(map);
 
     markers.forEach(function (m) {

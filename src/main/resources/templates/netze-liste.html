@@ -31,8 +31,8 @@
             </tr>
             </thead>
             <tbody>
-            <tr th:each="netz : ${netze}">
-                <td th:text="${netz.id}">1</td>
+            <tr th:each="netz, stat : ${netze}">
+                <td th:text="${stat.count}">1</td>
                 <td>
                     <span th:text="${#numbers.formatDecimal(netz.latitude, 1, 4)}">0.0</span>,
                     <span th:text="${#numbers.formatDecimal(netz.longitude, 1, 4)}">0.0</span>
