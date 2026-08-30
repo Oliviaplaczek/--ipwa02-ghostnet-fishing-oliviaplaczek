@@ -27,8 +27,8 @@ mvn spring-boot:run
 
 Anschließend im Browser öffnen:
 
-- Anwendung: <http://localhost:8080/>
-- H2-Konsole: <http://localhost:8080/h2-console>
+- Anwendung: <http://localhost:8081/>
+- H2-Konsole: <http://localhost:8081/h2-console>
   (JDBC-URL: `jdbc:h2:mem:ghostnetdb`, Benutzer `sa`, kein Passwort)
 
 Die Datenbank ist In-Memory: Beim Start werden über `DataInitializer`
